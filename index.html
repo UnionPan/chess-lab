@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16211e">
+  <title>Chess Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="static.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="./" class="brand"><span aria-hidden="true">♞</span> Chess Lab</a>
+    <div class="segmented" aria-label="Board mode">
+      <button data-mode="play" aria-pressed="true">Play</button>
+      <button data-mode="watch" aria-pressed="false">Watch</button>
+      <button data-mode="study" aria-pressed="false">Study</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="position">
+      <div class="board-head">
+        <h1 id="turn">White to move</h1>
+        <span id="message" role="status" aria-live="polite"></span>
+      </div>
+      <div class="board" id="board" aria-label="Chessboard"></div>
+      <div class="board-tools">
+        <button id="undo">Undo</button>
+        <button id="flip">Flip board</button>
+        <button id="reset">New game</button>
+      </div>
+      <details class="setup">
+        <summary>Set up a position</summary>
+        <form id="fen-form">
+          <label for="fen">FEN</label>
+          <input id="fen" type="text" spellcheck="false" required>
+          <button type="submit">Load</button>
+        </form>
+      </details>
+    </section>
+    <aside class="side">
+      <section class="panel settings">
+        <h2>Engine</h2>
+        <div class="fields">
+          <label class="wide"><span id="model-label">Engine</span><select id="model"><option value="classical">Classical alpha-beta</option></select></label>
+          <label class="wide" id="black-field" hidden>Black engine<select id="model-black"><option value="classical">Classical alpha-beta</option></select></label>
+          <label>Search nodes<select id="nodes">
+            <option value="0">Policy only</option><option value="64">64</option><option value="256" selected>256</option>
+            <option value="1024">1,024</option><option value="4096">4,096</option>
+          </select></label>
+          <label id="color-field">Play as<select id="color"><option value="1">White</option><option value="-1">Black</option></select></label>
+        </div>
+        <div class="commands"><button id="analyze" class="primary">Analyze position</button>
+          <button id="sweep">Compare budgets</button>
+          <button id="watch" hidden>Start match</button></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Moves</h2><button id="export" class="quiet">Export PGN</button></div>
+        <ol id="history" class="history" aria-label="Move history"></ol>
+      </section>
+      <section class="panel" id="analysis-panel" hidden>
+        <div class="panel-head"><h2>Position analysis</h2><span class="note">Scores from White’s side</span></div>
+        <dl id="scores"></dl>
+        <p id="pv" class="pv"></p>
+        <div id="policy-table" class="policy-scroll" tabindex="0" aria-label="Legal move analysis" hidden>
+          <table>
+            <thead><tr><th scope="col">Move</th><th scope="col">Policy</th><th scope="col">Visits</th><th scope="col" title="Average search value after the move, from White’s side">Q</th></tr></thead>
+            <tbody id="policy"></tbody>
+          </table>
+        </div>
+        <div id="sweep-table" class="sweep" hidden>
+          <h3>By search budget</h3>
+          <table>
+            <thead><tr><th scope="col">Nodes</th><th scope="col">Move</th><th scope="col">Eval</th><th scope="col">Runners-up</th></tr></thead>
+            <tbody id="sweep-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="promotion">
+    <form method="dialog">
+      <h2>Promote pawn</h2>
+      <div class="commands">
+        <button value="q">Queen</button><button value="r">Rook</button>
+        <button value="b">Bishop</button><button value="n">Knight</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

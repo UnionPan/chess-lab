@@ -1,0 +1,17 @@
+{
+  "files": [
+    "jaxchess/__init__.py",
+    "jaxchess/engine.py",
+    "jaxchess/search.py",
+    "jaxchess/browser.py",
+    "jaxchess/standalone/__init__.py",
+    "jaxchess/standalone/chessnet.py",
+    "jaxchess/standalone/inbrowser.py"
+  ],
+  "models": {
+    "teacher": {
+      "file": "models/teacher.npz",
+      "megabytes": 13.6
+    }
+  }
+}
